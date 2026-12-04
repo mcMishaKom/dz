@@ -87,4 +87,12 @@ public:
     }
 
     int size() { return sz; }
+
+    void printAll() {
+        svaz<K, V>* cur = head;
+        while (cur) {
+            cout << cur->key << ": " << cur->value << "\n";
+            cur = cur->next;
+        }
+    }
 };

@@ -1,18 +1,16 @@
 #include "simplemap.h"
 
 int main() {
-    SimpleMap<string, int> m;
-    m.add("apple", 1);
-    m.add("banana", 2);
-    m.add("cherry", 3);
-    cout << "Размер: " << m.size() << "\n";
-    cout << "apple: " << m.get("apple") << "\n";
-    m.update("banana", 20);
-    cout << "banana после update: " << m.get("banana") << "\n";
-    cout << "cherry есть: " << (m.contains("cherry") ? "да" : "нет") << "\n";
-    m.remove("cherry");
-    cout << "Размер после удаления: " << m.size() << "\n";
-    try { m.get("cherry"); }
-    catch (const char* x) { cout << x << "\n"; }
+    SimpleMap<string, int> freq;
+    string word;
+    while (cin >> word) {
+        if (freq.contains(word)) {
+            freq.update(word, freq.get(word) + 1);
+        } else {
+            freq.add(word, 1);
+        }
+    }
+    cout << "Частота слов:\n";
+    freq.printAll();
     return 0;
 }
