@@ -9,4 +9,10 @@ add_executable(dz
         heap.cpp
         segmenttree.cpp
         trie.cpp
-        list.cpp)
+        list.cpp
+        message.h
+        message.cpp
+        email.h
+        email.cpp
+        letter.h
+        letter.cpp)
